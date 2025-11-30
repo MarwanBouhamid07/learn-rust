@@ -3,7 +3,7 @@
                             //variables and its type 
 
 
-fn main() {
+fn variables() {
     let mut x= 4;//we use mut for use the variable many times withoute definite
     println!( "x is : {}", x);//print on console
     
@@ -62,7 +62,17 @@ fn main() {
 }
 
 
-fn input(){
+use std::io;
 
-    println!("good")
+fn input(){
+    println!("What is your name?");
+    let mut input = String::new();
+
+    io::stdin().read_line(&mut input).expect("failed to read line");
+    println!("Your name is {}", input);
+}
+
+fn main() {
+    input();
+    variables();
 }
