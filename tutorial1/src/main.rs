@@ -6,6 +6,10 @@
 fn variables() {
     let mut x= 4;//we use mut for use the variable many times withoute definite
     println!( "x is : {}", x);//print on console
+
+    let mut z = 32 as f32;//change the type 
+    
+    print!("{}",z);
     
 
                   // type integer (positive , negative)
@@ -26,6 +30,9 @@ fn variables() {
     //:u32 => type number
     //:u64 => type number
     //:u128 => type number
+
+                    //float number
+    //:f32....
                     //when you want to know a negative numbers nad positive
     //:signed
     
@@ -61,18 +68,35 @@ fn variables() {
     println!("{}",_newArray[0]);
 }
 
+                    //console input
 
-use std::io;
+use std::io;//get labrury for can we type 
 
 fn input(){
     println!("What is your name?");
-    let mut input = String::new();
+    let mut input: String = String::new();//create a empty string for type inside it
 
-    io::stdin().read_line(&mut input).expect("failed to read line");
-    println!("Your name is {}", input);
+    io::stdin().read_line(&mut input).expect("failed to read line");//use the labrary and read what you type as input and if it can't read the line display "failed to read line"
+    println!("how old are you?");
+    let mut input2 = String::new();
+    
+    io::stdin().read_line(&mut input2).expect("was a wrong");
+    println!("Your name is: {} and your age is :{}", input,input2);
 }
 
+
+//some methodes in rust 
+
+fn methodes(){
+    let string_number = "32";
+    let integer_number:i32 = string_number.parse().unwrap(); //change the type from string ton number if it have a problem it stop this function
+    let trim = string_number.trim();//remove spases 
+    println!("{}", integer_number + 2 );
+}
+
+
 fn main() {
-    input();
-    variables();
+    // input();
+    methodes();
+    // variables();
 }
